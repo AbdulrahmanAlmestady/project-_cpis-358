@@ -1,0 +1,338 @@
+/* style for all pages */
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f5efe8;
+  color: #2b2118;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, serif;
+  color: #7b5a3f;
+}
+
+a {
+  color: #7b5a3f;
+}
+
+/* link hover */
+a:hover {
+  color: #c9ad91;
+}
+
+/* general classes */
+.content {
+  width: 80%;
+  margin-left: 10%;
+}
+
+.part {
+  padding: 30px 0;
+}
+
+.light {
+  background-color: #f1e4d3;
+}
+
+.center {
+  text-align: center;
+}
+
+.button {
+  background-color: #7b5a3f;
+  color: white;
+  padding: 10px 25px;
+  border: 2px solid #7b5a3f;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.button:hover {
+  background-color: #5c412c;
+  color: white;
+}
+
+.box {
+  background-color: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 5px 5px 15px gray;
+}
+
+/* header */
+header {
+  background-color: #f5efe8;
+  height: 110px;
+}
+
+.logo {
+  float: left;
+}
+
+/* menu */
+.menu {
+  float: right;
+  margin-top: 40px;
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu li {
+  display: inline;
+  position: relative;
+}
+
+.menu a {
+  padding: 8px 15px;
+  color: #2b2118;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background-color: #f1e4d3;
+}
+
+/* hide small menu */
+.menu li ul {
+  display: none;
+  position: absolute;
+  top: 25px;
+  left: 0;
+  width: 150px;
+  background-color: white;
+  border-top: 3px solid #7b5a3f;
+  z-index: 10;
+}
+
+.menu li ul a {
+  display: block;
+}
+
+/* show small menu */
+.menu li:hover ul {
+  display: block;
+}
+
+/* big photo with layers */
+.banner {
+  position: relative;
+  height: 250px;
+  background-image: url(../images/products.jpg);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #5c412c;
+}
+
+.layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(60, 40, 25, 0.6);
+  z-index: 1;
+}
+
+.banner-text {
+  position: relative;
+  z-index: 2;
+  padding-top: 60px;
+  color: white;
+  text-align: center;
+  font-size: 20px;
+  text-shadow: 2px 2px 6px black;
+}
+
+.banner-text h1 {
+  color: white;
+  margin-top: 0;
+  font-size: 40px;
+  text-shadow: 3px 3px 8px black;
+}
+
+/* table */
+table {
+  width: 100%;
+  background-color: white;
+}
+
+caption {
+  font-size: 20px;
+  font-weight: bold;
+  color: #7b5a3f;
+  padding: 10px;
+}
+
+th, td {
+  border: 1px solid #c9ad91;
+  padding: 10px;
+}
+
+th {
+  background-color: #7b5a3f;
+  color: white;
+}
+
+tfoot td {
+  background-color: #f1e4d3;
+  font-weight: bold;
+}
+
+/* forms */
+.form-box {
+  width: 40%;
+  margin-top: 30px;
+  margin-bottom: 30px;
+  margin-left: 30%;
+}
+
+.form-box label {
+  font-weight: bold;
+}
+
+.form-box input, .form-box select {
+  padding: 8px;
+  border: 1px solid #c9ad91;
+  border-radius: 8px;
+}
+
+input:focus {
+  background-color: #f1e4d3;
+}
+
+/* footer */
+footer {
+  background-color: #5c412c;
+  color: #f1e4d3;
+  padding: 20px 0;
+  text-align: center;
+}
+
+footer h3, footer a {
+  color: white;
+}
+
+/* ---------- added for the ASP.NET pages ---------- */
+
+/* logout button in the menu looks like a link */
+.inline-form {
+  display: inline;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  padding: 8px 15px;
+  color: #2b2118;
+  font-weight: bold;
+  font-size: 16px;
+  font-family: Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  background-color: #f1e4d3;
+}
+
+/* forms made by Visual Studio and the login / register pages */
+.form-group, .form-floating, .checkbox {
+  margin-bottom: 15px;
+}
+
+.form-floating {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.form-control, .form-select {
+  display: block;
+  width: 90%;
+  padding: 8px;
+  border: 1px solid #c9ad91;
+  border-radius: 8px;
+}
+
+.control-label, .form-label, .form-floating label {
+  font-weight: bold;
+}
+
+.btn {
+  display: inline-block;
+  background-color: #7b5a3f;
+  color: white;
+  padding: 10px 25px;
+  border: 2px solid #7b5a3f;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: #5c412c;
+  color: white;
+}
+
+.btn-danger {
+  background-color: #b3261e;
+  border-color: #b3261e;
+}
+
+.text-danger {
+  color: #b3261e;
+}
+
+.validation-summary-valid {
+  display: none;
+}
+
+.table {
+  margin-bottom: 30px;
+}
+
+dl.row dt {
+  font-weight: bold;
+  color: #7b5a3f;
+}
+
+dl.row dd {
+  margin: 0 0 12px 0;
+}
+
+.card {
+  margin-top: 20px;
+}
+
+.mt-3 {
+  margin-top: 20px;
+}
+.card li {
+    word-break: break-all;
+}
+
+/* header grows when the menu needs two lines */
+header {
+    height: auto;
+    min-height: 110px;
+}
+
+    header::after {
+        content: "";
+        display: block;
+        clear: both;
+    }
+
+.menu a, .link-button {
+    padding: 8px 10px;
+}
+
+.col-md-6.col-md-offset-2 {
+    display: none;
+}

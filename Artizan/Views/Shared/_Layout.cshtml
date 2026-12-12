@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artizan - @ViewData["Title"]</title>
+  <meta name="description" content="Online store for home-based families">
+  <meta name="keywords" content="handmade, artisans, home-based families">
+  <meta name="author" content="Omar Samkari, Abdulrahman Almestady">
+
+  <!-- external css file -->
+  <link rel="stylesheet" type="text/css" href="~/css/style.css" asp-append-version="true">
+
+  <!-- java script file -->
+  <script src="~/js/script.js" asp-append-version="true"></script>
+
+  <!-- styles and scripts only for this page -->
+  @await RenderSectionAsync("Head", required: false)
+</head>
+<body>
+
+  <header>
+    <div class="content">
+      <div class="logo">
+        <!-- click the logo to go to about us page -->
+        <a asp-area="" asp-controller="Home" asp-action="About">
+          <img src="~/images/logo.png" alt="Artizan logo" width="150" height="109">
+        </a>
+      </div>
+
+      <nav class="menu">
+        <ul>
+          <li><a asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
+          <li>
+            <a asp-area="" asp-controller="Home" asp-action="About">About Us</a>
+            <ul>
+              <li><a asp-area="" asp-controller="Home" asp-action="About" asp-fragment="story">Our Story</a></li>
+              <li><a asp-area="" asp-controller="Home" asp-action="About" asp-fragment="goals">Our Goals</a></li>
+              <li><a asp-area="" asp-controller="Home" asp-action="About" asp-fragment="team">Our Team</a></li>
+            </ul>
+          </li>
+          <li><a asp-area="" asp-controller="Products" asp-action="Index">Products</a></li>
+          <li><a asp-area="" asp-controller="Products" asp-action="SearchForm">Search</a></li>
+          <li><a asp-area="" asp-controller="Account" asp-action="Index">User Account</a></li>
+          <partial name="_LoginPartial" />
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  @if (ViewContext.RouteData.Values["area"]?.ToString() == "Identity")
+  {
+    var page = ViewContext.RouteData.Values["page"]?.ToString();
+
+    if (page == "/Account/Login")
+    {
+      <!-- photo (same as the old login page) -->
+      <div class="banner" id="top" onclick="changeLoginBanner()" style="background-image: url(/images/pottery.jpg);">
+        <div class="layer"></div>
+        <div class="content banner-text">
+          <h1 id="bannerTitle">Welcome Back</h1>
+          <p id="bannerLine">Log in to your Artizan account.</p>
+        </div>
+      </div>
+    }
+    else if (page == "/Account/Register")
+    {
+      <!-- photo (same as the old sign up page) -->
+      <div class="banner" id="top" onclick="changeLoginBanner()" style="background-image: url(/images/workshop.jpg);">
+        <div class="layer"></div>
+        <div class="content banner-text">
+          <h1 id="bannerTitle">Join Artizan</h1>
+          <p id="bannerLine">Create a free account as a customer or as a seller.</p>
+        </div>
+      </div>
+    }
+
+    <!-- login and register pages (made by Microsoft) -->
+    <main class="part">
+      <div class="content box">
+        @RenderBody()
+      </div>
+    </main>
+  }
+  else
+  {
+    @RenderBody()
+  }
+
+  <footer>
+    <h3>Artizan</h3>
+    <p>
+      <a asp-area="" asp-controller="Home" asp-action="Index">Home</a> |
+      <a asp-area="" asp-controller="Home" asp-action="About">About Us</a> |
+      <a asp-area="" asp-controller="Products" asp-action="Index">Products</a> |
+      <a asp-area="" asp-controller="Account" asp-action="Index">User Account</a>
+    </p>
+    <p>&copy; 2026 Artizan - All rights reserved | <a href="#top">Back to top</a></p>
+  </footer>
+
+  <script src="~/lib/jquery/dist/jquery.min.js"></script>
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
