@@ -1,8 +1,0 @@
-# Visual Studio / ASP.NET
-bin/
-obj/
-.vs/
-*.user
-*.suo
-# photos uploaded by sellers while testing
-Artizan/images/uploads/
