@@ -68,6 +68,8 @@ public partial class ProductsPage : Page
 
     protected void btnSearch_Click(object sender, EventArgs e)
     {
+        // check the "max price" field on the server, then search
+        Page.Validate();
         if (Page.IsValid) LoadProducts();
     }
 

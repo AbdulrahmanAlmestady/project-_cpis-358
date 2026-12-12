@@ -2,7 +2,7 @@
 
 <asp:Content ID="Head" ContentPlaceHolderID="head" runat="server">
   <style type="text/css">
-    .half-box { float: left; width: 44%; margin: 0 1.5% 25px 1.5%; }
+    .half-box { float: left; width: 47%; margin: 0 1.5% 25px 1.5%; box-sizing: border-box; min-height: 560px; }
     .clear { clear: both; }
   </style>
 </asp:Content>

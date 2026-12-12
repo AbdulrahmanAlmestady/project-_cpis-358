@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Configuration;
+using Microsoft.Win32;
 using System.Data;
 using System.Data.SqlClient;
 using System.Security.Cryptography;
@@ -44,9 +46,11 @@ public static class Db
     {
         tried = true;
 
-        // first the one in Web.config, then the other common servers
+        // first the one in Web.config, then LocalDB, then every SQL Server installed on this computer
         string fromConfig = ConfigurationManager.ConnectionStrings["ArtizanDB"].ConnectionString;
-        string[] servers = { null, @"(LocalDB)\MSSQLLocalDB", @".\SQLEXPRESS", "localhost" };
+        List<string> servers = new List<string> { null, @"(LocalDB)\MSSQLLocalDB" };
+        servers.AddRange(InstalledServers());
+        servers.Add("localhost");
 
         foreach (string server in servers)
         {
@@ -78,6 +82,30 @@ public static class Db
                 StartupError = ex.Message;
             }
         }
+    }
+
+    // reads the names of the SQL Server instances from the Windows registry
+    // (for example SQLEXPRESS -> ".\SQLEXPRESS", MSSQLSERVER -> ".")
+    private static List<string> InstalledServers()
+    {
+        List<string> list = new List<string>();
+        try
+        {
+            using (RegistryKey baseKey = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64))
+            using (RegistryKey key = baseKey.OpenSubKey(@"SOFTWARE\Microsoft\Microsoft SQL Server\Instance Names\SQL"))
+            {
+                if (key != null)
+                {
+                    foreach (string name in key.GetValueNames())
+                        list.Add(name == "MSSQLSERVER" ? "." : @".\" + name);
+                }
+            }
+        }
+        catch (Exception)
+        {
+            // no permission to read the registry - use the other servers
+        }
+        return list;
     }
 
     private static void CreateTables(string cs)
