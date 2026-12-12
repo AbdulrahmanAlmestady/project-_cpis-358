@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- the sitemap of Artizan, used by the breadcrumb (SiteMapPath) in the master page -->
+<siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0" >
+  <siteMapNode url="~/Default.aspx" title="Home" description="Artizan home page">
+    <siteMapNode url="~/Products.aspx" title="Shop" description="All handmade products" />
+    <siteMapNode url="~/Cart.aspx" title="Cart" description="Your shopping cart" />
+    <siteMapNode url="~/About.aspx" title="About Us" description="Our story and team" />
+    <siteMapNode url="~/Login.aspx" title="Login" description="Log in to your account" />
+    <siteMapNode url="~/Signup.aspx" title="Sign Up" description="Create a new account" />
+    <siteMapNode url="~/Account.aspx" title="My Account" description="Your profile and orders">
+      <siteMapNode url="~/ManageProducts.aspx" title="Manage Products" description="Seller dashboard" />
+    </siteMapNode>
+  </siteMapNode>
+</siteMap>

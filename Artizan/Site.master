@@ -1,0 +1,112 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Site.master.cs" Inherits="SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Online store for home-based families">
+  <meta name="keywords" content="handmade, artisans, home-based families">
+  <meta name="author" content="Omar Samkari, Abdulrahman Almestady">
+  <title>Artizan</title>
+
+  <!-- external css -->
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+
+  <!-- external java script -->
+  <script src="js/script.js"></script>
+
+  <!-- every page can add its own internal css / script here -->
+  <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body class="<%= ThemeClass %>">
+  <form id="form1" runat="server">
+
+    <!-- header (same on all pages because it is in the master page) -->
+    <header id="pageTop">
+      <div class="content">
+        <div class="logo">
+          <!-- image map: clicking the logo goes to the About Us page -->
+          <img src="images/logo.png" alt="Artizan logo" width="150" height="109" usemap="#logoMap">
+          <map name="logoMap">
+            <area shape="rect" coords="0,0,150,109" href="About.aspx" alt="About Artizan">
+          </map>
+        </div>
+
+        <!-- main menu with small drop down menus -->
+        <nav class="menu">
+          <ul>
+            <li><a href="Default.aspx">Home</a></li>
+            <li><a href="Products.aspx">Shop</a></li>
+            <li>
+              <a href="About.aspx">About Us</a>
+              <ul>
+                <li><a href="About.aspx#story">Our Story</a></li>
+                <li><a href="About.aspx#goals">Our Goals</a></li>
+                <li><a href="About.aspx#team">Our Team</a></li>
+              </ul>
+            </li>
+            <li><a href="Cart.aspx">Cart <span class="badge"><asp:Literal ID="litCartCount" runat="server" Text="0" /></span></a></li>
+
+            <%-- shown only when nobody is logged in --%>
+            <asp:PlaceHolder ID="phGuest" runat="server">
+              <li><a href="Login.aspx">Login</a></li>
+              <li><a href="Signup.aspx">Sign Up</a></li>
+            </asp:PlaceHolder>
+
+            <%-- shown only after login (the name comes from the Session) --%>
+            <asp:PlaceHolder ID="phUser" runat="server" Visible="false">
+              <li>
+                <a href="Account.aspx">Hi, <asp:Literal ID="litUserName" runat="server" /></a>
+                <ul>
+                  <li><a href="Account.aspx">My Account</a></li>
+                  <asp:PlaceHolder ID="phSeller" runat="server" Visible="false">
+                    <li><a href="ManageProducts.aspx">Manage Products</a></li>
+                  </asp:PlaceHolder>
+                  <li><a href="Logout.aspx">Log Out</a></li>
+                </ul>
+              </li>
+            </asp:PlaceHolder>
+
+            <li>
+              <asp:LinkButton ID="btnTheme" runat="server" CssClass="theme-btn" OnClick="btnTheme_Click"
+                CausesValidation="false" ToolTip="Saved in a cookie for 30 days" />
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- breadcrumb made from Web.sitemap -->
+    <div class="content crumbs">
+      <asp:SiteMapPath ID="crumbs" runat="server" PathSeparator=" &rsaquo; " />
+    </div>
+
+    <!-- message when the database is not working -->
+    <asp:Panel ID="pnlDbError" runat="server" Visible="false" CssClass="content msg error">
+      The database is not available now: <asp:Literal ID="litDbError" runat="server" />
+    </asp:Panel>
+
+    <!-- the content of every page goes here -->
+    <asp:ContentPlaceHolder ID="main" runat="server"></asp:ContentPlaceHolder>
+
+    <!-- footer -->
+    <footer>
+      <h3>Artizan</h3>
+      <p>
+        <a href="Default.aspx">Home</a> |
+        <a href="Products.aspx">Shop</a> |
+        <a href="About.aspx">About Us</a> |
+        <a href="Cart.aspx">Cart</a> |
+        <a href="Login.aspx">Login</a> |
+        <a href="Signup.aspx">Sign Up</a>
+      </p>
+      <%-- the last visit date is read from a cookie --%>
+      <p class="small"><asp:Literal ID="litLastVisit" runat="server" /></p>
+      <p class="small">Visitors online now: <asp:Literal ID="litOnline" runat="server" /></p>
+      <p>&copy; 2026 Artizan - All rights reserved | <a href="#pageTop">Back to top</a></p>
+    </footer>
+
+  </form>
+</body>
+</html>
